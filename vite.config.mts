@@ -5,21 +5,21 @@ import path from 'path';
 export default defineConfig({
   plugins: [react()],
   base: './',
-  root: path.resolve(__dirname, './src/renderer'),
+  root: path.resolve(import.meta.dirname, './src/renderer'),
   build: {
-    outDir: path.resolve(__dirname, './dist/renderer'),
+    outDir: path.resolve(import.meta.dirname, './dist/renderer'),
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        index: path.resolve(__dirname, './src/renderer/index.html')
+        index: path.resolve(import.meta.dirname, './src/renderer/index.html')
       }
     }
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@renderer': path.resolve(__dirname, './src/renderer'),
-      '@shared': path.resolve(__dirname, './src/shared')
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@renderer': path.resolve(import.meta.dirname, './src/renderer'),
+      '@shared': path.resolve(import.meta.dirname, './src/shared')
     }
   },
   server: {
