@@ -33,7 +33,9 @@ const UpdateNotification: React.FC = () => {
         return () => {
             try {
                 unsubscribe?.();
-            } catch { /* ignore */ }
+            } catch {
+                /* ignore */
+            }
         };
     }, []);
 

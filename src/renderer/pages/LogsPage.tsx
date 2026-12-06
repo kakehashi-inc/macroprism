@@ -81,7 +81,9 @@ const LogsPage: React.FC = () => {
         const logsText = logLines.join('\n');
         try {
             navigator.clipboard.writeText(logsText);
-        } catch { /* ignore */ }
+        } catch {
+            /* ignore */
+        }
         showToast(t('common.copied'));
     };
 

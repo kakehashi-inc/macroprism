@@ -19,9 +19,9 @@ Its core is generic process management. The optional `mcp-auth-proxy` integratio
 
 ## Supported OS
 
-- Windows 10/11
-- macOS 10.15+
-- Linux (Debian-based/RHEL-based)
+- Windows 10/11 (x64/arm64)
+- macOS 13 Ventura or later (Intel/Apple silicon)
+- Linux (Debian-based/RHEL-based, x64/arm64; distribution versions still supported by their vendors)
 
 Note: This project is not code-signed on Windows. If SmartScreen displays a warning, select "More info" → "Run anyway".
 
@@ -147,7 +147,7 @@ Settings created by older versions (a single `forwardPort`/`listenPort` keyed by
 
 ### Requirements
 
-- Node.js 22.x or higher
+- Node.js 22.12 or higher
 - yarn 4
 - Git
 
@@ -230,7 +230,7 @@ src/
 ### Tech Stack
 
 - **Electron**
-- **React (MUI v7)**
+- **React (MUI v9)**
 - **TypeScript**
 - **Zustand**
 - **i18next**

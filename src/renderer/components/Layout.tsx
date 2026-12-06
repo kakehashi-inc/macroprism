@@ -50,7 +50,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             try {
                 const v = await window.electronAPI.systemAPI.getAppVersion();
                 if (mounted) setAppVersion(v);
-            } catch { /* ignore */ }
+            } catch {
+                /* ignore */
+            }
         })();
         return () => {
             mounted = false;

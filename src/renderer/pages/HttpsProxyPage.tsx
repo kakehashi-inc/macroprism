@@ -174,8 +174,7 @@ const HttpsProxyPage: React.FC = () => {
     };
 
     // Hostname list editing
-    const setHostnameAt = (i: number, v: string) =>
-        setHostnames(prev => prev.map((h, idx) => (idx === i ? v : h)));
+    const setHostnameAt = (i: number, v: string) => setHostnames(prev => prev.map((h, idx) => (idx === i ? v : h)));
     const addHostname = () => setHostnames(prev => [...prev, '']);
     const removeHostname = (i: number) =>
         setHostnames(prev => (prev.length <= 1 ? [''] : prev.filter((_, idx) => idx !== i)));
@@ -195,10 +194,7 @@ const HttpsProxyPage: React.FC = () => {
         setMappings(prev => (prev.length <= 1 ? [{ from: '', to: '' }] : prev.filter((_, idx) => idx !== i)));
 
     const cleanHostnames = useMemo(() => hostnames.map(h => h.trim()).filter(Boolean), [hostnames]);
-    const cleanBindAddresses = useMemo(
-        () => bindAddresses.map(a => a.trim()).filter(Boolean),
-        [bindAddresses]
-    );
+    const cleanBindAddresses = useMemo(() => bindAddresses.map(a => a.trim()).filter(Boolean), [bindAddresses]);
     const cleanMappings = useMemo(
         () =>
             mappings
@@ -268,11 +264,7 @@ const HttpsProxyPage: React.FC = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
                 <Typography variant='h1'>{t('httpsProxy.title')}</Typography>
                 <Stack direction='row' spacing={1}>
-                    <Button
-                        variant='outlined'
-                        startIcon={<FileDownloadIcon />}
-                        onClick={handleExportCaCert}
-                    >
+                    <Button variant='outlined' startIcon={<FileDownloadIcon />} onClick={handleExportCaCert}>
                         {t('httpsProxy.downloadCaCert')}
                     </Button>
                     <Button variant='contained' startIcon={<AddIcon />} onClick={openAdd}>
@@ -316,11 +308,7 @@ const HttpsProxyPage: React.FC = () => {
                                 </TableCell>
                                 <TableCell>
                                     {row.bindMode === 'custom' ? (
-                                        <Stack
-                                            direction='row'
-                                            spacing={0.5}
-                                            sx={{ flexWrap: 'wrap', gap: 0.5 }}
-                                        >
+                                        <Stack direction='row' spacing={0.5} sx={{ flexWrap: 'wrap', gap: 0.5 }}>
                                             {row.bindAddresses.map((a: string) => (
                                                 <Chip key={a} label={a} size='small' variant='outlined' />
                                             ))}
@@ -422,7 +410,9 @@ const HttpsProxyPage: React.FC = () => {
                             try {
                                 navigator.clipboard.writeText(logs.join('\n'));
                                 showToast(t('common.copied'));
-                            } catch { /* ignore */ }
+                            } catch {
+                                /* ignore */
+                            }
                         }}
                         title={t('common.copy')}
                     >
@@ -526,12 +516,7 @@ const HttpsProxyPage: React.FC = () => {
                                 <>
                                     <Stack spacing={1}>
                                         {bindAddresses.map((a, i) => (
-                                            <Stack
-                                                key={i}
-                                                direction='row'
-                                                spacing={1}
-                                                sx={{ alignItems: 'center' }}
-                                            >
+                                            <Stack key={i} direction='row' spacing={1} sx={{ alignItems: 'center' }}>
                                                 <TextField
                                                     size='small'
                                                     value={a}
@@ -546,31 +531,17 @@ const HttpsProxyPage: React.FC = () => {
                                         ))}
                                     </Stack>
                                     <Box sx={{ mt: 0.5 }}>
-                                        <Button
-                                            size='small'
-                                            startIcon={<AddIcon />}
-                                            onClick={addBindAddress}
-                                        >
+                                        <Button size='small' startIcon={<AddIcon />} onClick={addBindAddress}>
                                             {t('httpsProxy.addBindAddress')}
                                         </Button>
                                     </Box>
-                                    <Typography
-                                        variant='caption'
-                                        color='textSecondary'
-                                        sx={{ display: 'block' }}
-                                    >
+                                    <Typography variant='caption' color='textSecondary' sx={{ display: 'block' }}>
                                         {t('httpsProxy.bindAddressesHint')}
                                     </Typography>
                                 </>
                             ) : (
-                                <Typography
-                                    variant='caption'
-                                    color='textSecondary'
-                                    sx={{ display: 'block' }}
-                                >
-                                    {bindMode === 'local'
-                                        ? t('httpsProxy.bindLocalHint')
-                                        : t('httpsProxy.bindAllHint')}
+                                <Typography variant='caption' color='textSecondary' sx={{ display: 'block' }}>
+                                    {bindMode === 'local' ? t('httpsProxy.bindLocalHint') : t('httpsProxy.bindAllHint')}
                                 </Typography>
                             )}
                         </Box>

@@ -19,9 +19,9 @@ MacroPrism（マクロプリズム） — ローカル環境の自動化ハブ�
 
 ## 対応OS
 
-- Windows 10/11
-- macOS 10.15+
-- Linux (Debian系/RHEL系)
+- Windows 10/11（x64/arm64）
+- macOS 13 Ventura 以降（Intel/Apple シリコン）
+- Linux（Debian系/RHEL系、x64/arm64。各ディストリビューションのサポート期間内のバージョン）
 
 注記: 本プロジェクトは Windows ではコード署名を行っていません。SmartScreen が警告を表示する場合は「詳細情報」→「実行」を選択してください。
 
@@ -147,7 +147,7 @@ MacroPrism（マクロプリズム） — ローカル環境の自動化ハブ�
 
 ### 必要要件
 
-- Node.js 22.x以上
+- Node.js 22.12以上
 - yarn 4
 - Git
 
@@ -230,7 +230,7 @@ src/
 ### 使用技術
 
 - **Electron**
-- **React (MUI v7)**
+- **React (MUI v9)**
 - **TypeScript**
 - **Zustand**
 - **i18next**

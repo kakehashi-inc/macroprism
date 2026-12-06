@@ -211,7 +211,9 @@ const NgrokPage: React.FC = () => {
                         onClick={() => {
                             try {
                                 navigator.clipboard.writeText(logs.join('\n'));
-                            } catch { /* ignore */ }
+                            } catch {
+                                /* ignore */
+                            }
                             showToast(t('common.copied'));
                         }}
                         title={t('common.copy')}
