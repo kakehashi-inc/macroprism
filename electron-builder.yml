@@ -15,14 +15,7 @@ publish:
   releaseType: draft
 releaseInfo:
   releaseName: "v${version}"
-  releaseNotes: |
-    ## New Features
-
-    -
-
-    ## Bug Fixes
-
-    - Fix HTTPS proxy start and certificate regeneration errors after selfsigned v5 upgrade (async API)
+  releaseNotes: ""
 
 files:
   - dist/**/*
